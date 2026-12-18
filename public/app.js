@@ -6,10 +6,11 @@ const STATUSES = ['New', 'Contacted', 'Replied', 'Customer', 'Archived'];
 
 let leads = [];
 let results = [];
-let source = 'mastodon';
+let source = 'all';
 let settings = {};
 
 const HINTS = {
+  all: 'Searches Mastodon, Bluesky and Reddit at once and merges the best matches. Telegram needs channel names, so pick it separately.',
   mastodon: 'Searches public hashtags. Keywords become hashtags, e.g. "memecoin solana".',
   reddit: 'Searches public Reddit posts. Reddit sometimes blocks cloud servers; if so, use another source.',
   bluesky: 'Searches public Bluesky posts by keyword.',
@@ -337,7 +338,7 @@ $('installApp').onclick = async () => {
 };
 
 /* ---------- start ---------- */
-setSource('mastodon');
+setSource('all');
 route();
 fetch('/api/health')
   .then(r => r.json())

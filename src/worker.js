@@ -252,11 +252,18 @@ export default {
       /* finder */
       if (p === '/api/finder' && m === 'POST') {
         const x = await body();
-        const fn = SOURCES[x.source];
-        if (!fn) return json({ error: 'Unknown source.' }, 400);
         const q = clip(x.q, 120).trim();
         if (!q) return json({ error: 'Type what to search for.' }, 400);
-        const raw = await fn(q);
+        let raw;
+        if (x.source === 'all') {
+          const runs = await Promise.allSettled(['mastodon', 'bluesky', 'reddit'].map(k => SOURCES[k](q)));
+          raw = runs.flatMap(r => (r.status === 'fulfilled' ? r.value : []));
+          if (!raw.length) return json({ error: 'No source returned posts. Try different keywords.' }, 502);
+        } else {
+          const fn = SOURCES[x.source];
+          if (!fn) return json({ error: 'Unknown source.' }, 400);
+          raw = await fn(q);
+        }
         const { results } = await env.DB.prepare("SELECT url FROM leads WHERE url<>''").all();
         const saved = new Set(results.map(r => r.url));
         const seen = new Set();
