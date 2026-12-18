@@ -137,10 +137,16 @@ $('finderForm').onsubmit = async e => {
   st.textContent = 'Searching…';
   results = [];
   renderResults();
+  const t0 = Date.now();
+  window.Crawler.start($('crawler'), $('q').value, source === 'all' ? 'All sources' : source);
   try {
     const d = await api('/finder', { method: 'POST', body: JSON.stringify({ source, q: $('q').value }) });
     results = d.items;
     st.hidden = true;
+    if (results.length) {
+      window.Crawler.feed(results);
+      await new Promise(r => setTimeout(r, Math.max(2500, 4000 - (Date.now() - t0))));
+    }
     if (!results.length) {
       st.hidden = false;
       st.textContent = 'No posts found. Try different keywords.';
@@ -150,6 +156,7 @@ $('finderForm').onsubmit = async e => {
     st.className = 'status err';
     st.textContent = err.message;
   }
+  window.Crawler.stop();
   $('go').disabled = false;
 };
 async function saveItems(items) {

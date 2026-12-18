@@ -1,5 +1,5 @@
-const CACHE = 'quantum-leads-ai-v3';
-const ASSETS = ['/', '/index.html', '/styles.css', '/app.js', '/logo.svg', '/manifest.webmanifest'];
+const CACHE = 'quantum-leads-ai-v4';
+const ASSETS = ['/', '/index.html', '/styles.css', '/app.js', '/crawler.js', '/logo.svg', '/manifest.webmanifest'];
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

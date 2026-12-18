@@ -123,3 +123,5 @@ dialog::backdrop{background:rgba(2,5,12,.72);backdrop-filter:blur(3px)}
   dialog{margin:auto}
   .sheet{border-radius:22px}
 }
+
+.crawler{height:240px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#05080f;box-shadow:0 0 28px rgba(124,131,255,.18)}

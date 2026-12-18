@@ -76,6 +76,7 @@
         </div>
         <p class="hint" id="sourceHint"></p>
       </form>
+      <div id="crawler" class="crawler" hidden></div>
       <div id="finderStatus" class="status" hidden></div>
       <div class="bar" id="finderBar" hidden>
         <span id="resultCount"></span>
@@ -167,6 +168,7 @@
 </dialog>
 
 <div id="toast" class="toast" role="status"></div>
+<script src="/crawler.js"></script>
 <script src="/app.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});</script>
 </body>
