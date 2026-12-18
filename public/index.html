@@ -1,14 +1,172 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d19"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Quantum Leads AI"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/logo.svg"><meta name="description" content="Quantum Leads AI — find, organize and manage leads for your businesses."><title>Quantum Leads AI</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/styles.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quantum Leads">
+<meta name="description" content="Quantum Leads AI — find people who want your trading apps and track every conversation.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/logo.svg">
+<link rel="icon" href="/logo.svg">
+<title>Quantum Leads AI</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
 <body>
-<div class="shell"><aside class="sidebar"><a class="brand" href="#overview"><img src="/logo.svg" alt=""><span>QUANTUM <b>LEADS</b><small>INTELLIGENCE PLATFORM</small></span></a><nav><a class="active" href="#overview">▦ <span>Overview</span></a><a href="#leads">◎ <span>Lead database</span></a><a href="#discover">⌕ <span>Discovery</span></a><a href="#campaigns">◈ <span>Campaign studio</span></a><a href="#settings">⚙ <span>Settings</span></a></nav><div class="side-foot"><span class="live-dot"></span> Workspace active<small>Personal workspace</small></div></aside>
-<main><header class="topbar"><button class="menu" id="menu">☰</button><div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h1>Good to see you.</h1></div><div class="top-right"><button class="ghost install-app" id="installApp" hidden>Install app</button><span class="pill"><i></i> SYSTEM READY</span><div class="avatar">Q</div></div></header>
-<section id="overview" class="page"><div class="welcome"><div><span class="eyebrow">QUANTUM LEADS AI</span><h2>Turn opportunities<br>into <em>growth.</em></h2><p>Your command center for discovering, qualifying and managing leads across your businesses.</p><a class="primary" href="#discover">Explore discovery <span>→</span></a></div><div class="orb"><div class="orb-ring r1"></div><div class="orb-ring r2"></div><div class="orb-core">Q✦</div></div></div>
-<div class="stats"><article><span>ALL LEADS</span><strong id="statLeads">0</strong><small>Saved prospects</small></article><article><span>QUALIFIED</span><strong id="statQualified">0</strong><small>Ready for review</small></article><article><span>APPROVED CAMPAIGNS</span><strong id="statCampaigns">0</strong><small>Awaiting channel setup</small></article></div>
-<div class="section-head"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Growth operations</h2></div></div><div class="quick-grid"><a class="quick-card" href="#leads"><b>◎</b><h3>Lead database</h3><p>Organize prospects, update status and export your list.</p><span>Open database →</span></a><a class="quick-card" href="#discover"><b>⌕</b><h3>Discover sources</h3><p>Connect approved sources for compliant prospect research.</p><span>Explore sources →</span></a><a class="quick-card" href="#campaigns"><b>◈</b><h3>Campaign studio</h3><p>Draft and review outreach campaigns before activation.</p><span>Build a campaign →</span></a></div></section>
-<section id="leads" class="page"><div class="section-head"><div><span class="eyebrow">PROSPECT MANAGEMENT</span><h2>Lead database</h2><p>One organized view of your business opportunities.</p></div><button class="primary" id="addLead">＋ Add lead</button></div><div class="toolbar"><input id="search" placeholder="Search name, company, email…"><select id="filter"><option value="all">All statuses</option><option>New</option><option>Qualified</option><option>Contacted</option><option>Customer</option><option>Archived</option></select><label class="ghost file-label">Import CSV<input id="import" type="file" accept=".csv,text/csv" hidden></label><button class="ghost" id="export">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Company</th><th>Email</th><th>Status</th><th>Source</th><th></th></tr></thead><tbody id="leadRows"><tr><td colspan="6" class="empty">Your saved leads will appear here.</td></tr></tbody></table></div></section>
-<section id="discover" class="page"><div class="section-head"><div><span class="eyebrow">RESEARCH WORKSPACE</span><h2>Discovery sources</h2><p>Choose approved integrations to research public business information.</p></div></div><div class="notice"><b>Connect before discovery</b><p>These are integration points, not active live searches yet. Each provider requires its own approved API access and credentials. No private-account scraping or unsolicited messaging is enabled.</p></div><div id="sources" class="source-grid"></div></section>
-<section id="campaigns" class="page"><div class="section-head"><div><span class="eyebrow">OUTREACH WORKFLOW</span><h2>Campaign studio</h2><p>Prepare drafts and approve them for future connected channels.</p></div></div><div class="campaign-layout"><form class="panel" onsubmit="return false"><h3>New campaign draft</h3><label>Campaign name<input id="campaignName" placeholder="e.g. November SaaS prospects"></label><label>Target audience<textarea id="audience" placeholder="Describe the businesses you want to reach"></textarea></label><label>Draft message<textarea id="message" placeholder="Write a compliant, relevant message"></textarea></label><button class="primary" id="saveCampaign" type="button">Save draft →</button><small>Approval records your decision only. No messages are sent from this MVP.</small></form><div class="panel"><h3>Your campaigns</h3><div id="campaignList" class="campaign-list"><div class="empty">No campaigns created yet.</div></div></div></div></section>
-<section id="settings" class="page"><div class="section-head"><div><span class="eyebrow">PREFERENCES</span><h2>Workspace settings</h2><p>Customize your private business workspace.</p></div></div><div class="panel settings-panel"><label>Workspace name<input id="workspaceName" placeholder="My business workspace"></label><label>Business focus<textarea id="businessFocus" placeholder="Describe your products, services and ideal customers"></textarea></label><button class="primary" id="saveSettings">Save settings</button><p class="muted">Workspace preferences are stored on this device. Account secrets belong in Cloudflare Worker secrets, never in this page.</p></div></section>
-<footer>QUANTUM LEADS AI <span>Private growth intelligence · Built for your businesses</span></footer></main></div>
-<dialog id="leadDialog"><form id="leadForm" method="dialog" class="dialog-form"><input id="leadId" type="hidden"><h2 id="dialogTitle">Add lead</h2><label>Name<input id="leadName" required></label><label>Company<input id="leadCompany"></label><label>Email<input id="leadEmail" type="email"></label><label>Source<input id="leadSource" placeholder="Google, referral, LinkedIn…"></label><label>Status<select id="leadStatus"><option>New</option><option>Qualified</option><option>Contacted</option><option>Customer</option><option>Archived</option></select></label><div class="dialog-actions"><button class="ghost" value="cancel">Cancel</button><button class="primary" type="submit">Save lead</button></div></form></dialog><div id="toast" class="toast"></div><script src="/app.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});</script></body></html>
+<div class="app">
+
+  <aside class="side">
+    <a class="brand" href="#home"><img src="/logo.svg" alt=""><span>Quantum<b>Leads</b></span></a>
+    <nav id="nav">
+      <a href="#home" data-tab="home"><i>▦</i><span>Home</span></a>
+      <a href="#finder" data-tab="finder"><i>⌕</i><span>Finder</span></a>
+      <a href="#leads" data-tab="leads"><i>◎</i><span>Leads</span></a>
+      <a href="#settings" data-tab="settings"><i>⚙</i><span>Settings</span></a>
+    </nav>
+    <button class="ghost install" id="installApp" hidden>Install app</button>
+  </aside>
+
+  <main>
+    <!-- HOME -->
+    <section class="tab" id="tab-home">
+      <header class="head"><div><p class="eyebrow">Quantum Leads AI</p><h1>Find people who want your apps</h1></div></header>
+      <div class="stats">
+        <article><span>Total leads</span><strong id="sTotal">0</strong></article>
+        <article><span>New</span><strong id="sNew">0</strong></article>
+        <article><span>Contacted</span><strong id="sContacted">0</strong></article>
+        <article><span>Replied</span><strong id="sReplied">0</strong></article>
+      </div>
+      <div class="card">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><b>Find.</b> Search public posts from people asking about memecoins, forex or binary trading.</li>
+          <li><b>Save.</b> Keep the best matches in your lead list. The score shows who is most likely interested.</li>
+          <li><b>Reply.</b> Generate a short reply, copy it, open the post and send it yourself.</li>
+          <li><b>Track.</b> Mark each lead Contacted, Replied or Customer.</li>
+        </ol>
+        <a class="btn primary" href="#finder">Start finding leads →</a>
+      </div>
+      <div class="card">
+        <h2>Hot leads</h2>
+        <div id="hot" class="list"></div>
+      </div>
+    </section>
+
+    <!-- FINDER -->
+    <section class="tab" id="tab-finder" hidden>
+      <header class="head"><div><p class="eyebrow">Discovery</p><h1>Lead finder</h1></div></header>
+      <form class="card" id="finderForm">
+        <div class="chips" id="sourceChips">
+          <button type="button" class="chip on" data-source="mastodon">Mastodon</button>
+          <button type="button" class="chip" data-source="reddit">Reddit</button>
+          <button type="button" class="chip" data-source="bluesky">Bluesky</button>
+          <button type="button" class="chip" data-source="telegram">Telegram</button>
+        </div>
+        <div class="chips" id="presets">
+          <button type="button" class="chip soft" data-q="memecoin solana">Memecoins</button>
+          <button type="button" class="chip soft" data-q="forex signals">Forex</button>
+          <button type="button" class="chip soft" data-q="binary options">Binary</button>
+        </div>
+        <div class="row">
+          <input id="q" placeholder="Keywords, e.g. memecoin solana" autocomplete="off" required>
+          <button class="btn primary" id="go" type="submit">Search</button>
+        </div>
+        <p class="hint" id="sourceHint"></p>
+      </form>
+      <div id="finderStatus" class="status" hidden></div>
+      <div class="bar" id="finderBar" hidden>
+        <span id="resultCount"></span>
+        <button class="btn" id="saveTop">Save top leads</button>
+      </div>
+      <div id="results" class="list"></div>
+    </section>
+
+    <!-- LEADS -->
+    <section class="tab" id="tab-leads" hidden>
+      <header class="head">
+        <div><p class="eyebrow">Pipeline</p><h1>Leads</h1></div>
+        <button class="btn primary" id="addLead">＋ Add</button>
+      </header>
+      <div class="toolbar">
+        <input id="search" placeholder="Search leads…">
+        <select id="filter">
+          <option value="all">All</option><option>New</option><option>Contacted</option><option>Replied</option><option>Customer</option><option>Archived</option>
+        </select>
+      </div>
+      <div id="leadList" class="list"></div>
+      <div class="foot-actions">
+        <label class="btn">Import CSV<input id="import" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export">Export CSV</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="tab" id="tab-settings" hidden>
+      <header class="head"><div><p class="eyebrow">Preferences</p><h1>Settings</h1></div></header>
+      <div class="card form">
+        <h2>Your app</h2>
+        <p class="hint">Used when writing replies.</p>
+        <label>App name<input id="sName" placeholder="e.g. Quantum Trader"></label>
+        <label>What it does (one sentence)<textarea id="sPitch" rows="3" placeholder="Tracks trending memecoins and wallets, plus forex and binary charts in one place."></textarea></label>
+        <label>Link<input id="sLink" type="url" placeholder="https://"></label>
+        <button class="btn primary" id="saveSettings">Save</button>
+      </div>
+      <div class="card">
+        <h2>Good practice</h2>
+        <ul class="plain">
+          <li>Send every message yourself. Auto-messaging gets accounts banned.</li>
+          <li>Say you are the developer and never promise profits.</li>
+          <li>Binary options are banned or restricted in many countries. Check before promoting there.</li>
+          <li>The finder reads public posts only. It does not collect private data or emails.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Status</h2>
+        <p class="hint" id="health">Checking…</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <a href="#home" data-tab="home"><i>▦</i><span>Home</span></a>
+    <a href="#finder" data-tab="finder"><i>⌕</i><span>Finder</span></a>
+    <a href="#leads" data-tab="leads"><i>◎</i><span>Leads</span></a>
+    <a href="#settings" data-tab="settings"><i>⚙</i><span>Settings</span></a>
+  </nav>
+</div>
+
+<dialog id="leadDialog">
+  <form method="dialog" id="leadForm" class="sheet">
+    <input type="hidden" id="leadId">
+    <div class="sheet-head"><h2 id="dialogTitle">Lead</h2><button class="x" value="cancel" aria-label="Close">✕</button></div>
+    <div id="leadMeta" class="meta"></div>
+    <label>Name / handle<input id="leadName" required></label>
+    <label>Status
+      <select id="leadStatus"><option>New</option><option>Contacted</option><option>Replied</option><option>Customer</option><option>Archived</option></select>
+    </label>
+    <label>Notes<textarea id="leadNotes" rows="2"></textarea></label>
+    <div id="replyBox" class="reply">
+      <div class="row between"><b>Reply</b>
+        <select id="tone"><option value="friendly">Friendly</option><option value="short">Short</option></select>
+      </div>
+      <textarea id="leadReply" rows="6" placeholder="Tap Generate to write a reply."></textarea>
+      <div class="row wrap">
+        <button type="button" class="btn" id="genReply">Generate</button>
+        <button type="button" class="btn" id="copyReply">Copy</button>
+        <a class="btn" id="openPost" target="_blank" rel="noopener">Open post ↗</a>
+      </div>
+    </div>
+    <div class="row wrap end">
+      <button type="button" class="btn danger" id="deleteLead">Delete</button>
+      <button class="btn primary" id="saveLead" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="/app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});</script>
+</body>
+</html>

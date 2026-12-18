@@ -1,41 +1,32 @@
 # Quantum Leads AI
 
-Private, mobile-first lead management and campaign workspace for your own businesses. This project lives in the `quantum-leads-ai` folder on the dedicated `quantum-leads-ai` branch of the Quantum-ai repository. The repository's `main` branch is not changed.
+Mobile-first lead finder and tracker for promoting your memecoin, forex and binary trading apps. Runs on Cloudflare Workers + D1.
 
-## Included
-- Responsive dashboard and original Quantum Leads AI logo
-- Owner-only login using signed, HttpOnly session cookies
-- Cloudflare D1 persistence for leads, campaigns and activity
-- Lead create, edit, delete, search, CSV import and export
-- Campaign drafts and owner approval; approval does not send messages
-- Optional Cloudflare Workers AI endpoint
-- Installable PWA shell and offline caching
-- Health check at `/api/health`
+## What it does
+- **Finder**: searches public posts on Mastodon, Reddit, Bluesky and public Telegram channels for people asking about memecoins, forex or binary trading. Each post gets an interest score (0-100); promoters and bots are filtered out or scored down.
+- **Leads**: save matches, search, filter, add notes, import/export CSV.
+- **Reply helper**: writes a short reply that discloses you are the developer and never promises profit. Uses Workers AI if the `AI` binding exists, otherwise a built-in template.
+- **Tracker**: New, Contacted, Replied, Customer, Archived.
+- Installable PWA, works well on a phone.
 
-## Important boundaries
-Discovery cards are integration placeholders, not active connections to social networks. Google, TikTok, Instagram, Facebook, YouTube, Reddit, X, Telegram and LinkedIn each have their own API permissions, rate limits and terms. This MVP does not scrape private accounts, private messages or access-controlled content. It does not send email/DMs or process crypto payments. Those require approved provider integrations, credentials and verified webhooks.
+Nothing is sent automatically. You copy the reply, open the post and send it yourself.
 
-## Deploy to Cloudflare
-Cloudflare account access and creation of account-specific resources must be completed by the account owner. Never share your Cloudflare password or API token in chat.
+## Deploy
+The database tables and columns create themselves on the first request, so no manual migration is needed. Push to `main` and Cloudflare deploys it.
 
-1. Open the folder `quantum-leads-ai` in this branch.
-2. In Cloudflare, create a D1 database named `quantum-leads-ai-db`.
-3. Copy the database ID into `wrangler.jsonc`, replacing `REPLACE_AFTER_CREATING_D1`.
-4. In a trusted Node.js environment, run:
-   ```sh
-   npm install
-   npx wrangler login
-   npx wrangler secret put OWNER_PASSWORD
-   npx wrangler secret put SESSION_SECRET
-   npx wrangler d1 migrations apply quantum-leads-ai-db --remote
-   npx wrangler deploy
-   ```
-5. Set a strong unique owner password. Use a random SESSION_SECRET of at least 32 characters.
-6. Open the workers.dev URL printed by Wrangler and check `/api/health`.
+Optional: lock the app with an access key.
+```sh
+npx wrangler secret put APP_KEY
+```
+When `APP_KEY` is set, the app asks for it once per device.
 
-The Worker requires the D1 binding `DB`, the static asset binding `ASSETS`, and secrets `OWNER_PASSWORD` and `SESSION_SECRET`. The optional `AI` binding enables the assistant endpoint; remove it from `wrangler.jsonc` if you do not want Workers AI.
+## Notes
+- Reddit often blocks requests from cloud servers. If it fails, use Mastodon or Bluesky.
+- The finder reads public posts only. It does not collect private data or emails.
+- Binary options are banned or restricted in many countries. Check local rules before promoting.
 
-## Local checks
-The JavaScript files pass Node syntax checks. Live deployment still requires the Cloudflare D1 database ID, secrets and account authorization.
-
-<!-- Cloudflare deployment refresh -->
+## Local
+```sh
+npm install
+npx wrangler dev
+```
