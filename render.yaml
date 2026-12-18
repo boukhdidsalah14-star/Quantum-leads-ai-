@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: quantum-leads-ai
+    runtime: node
+    plan: free
+    buildCommand: echo "no build step"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: APP_KEY
+        sync: false

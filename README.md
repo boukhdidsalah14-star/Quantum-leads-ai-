@@ -30,3 +30,10 @@ When `APP_KEY` is set, the app asks for it once per device.
 npm install
 npx wrangler dev
 ```
+
+## Render (free, personal use)
+1. render.com -> New -> Blueprint (or Web Service) -> pick this repo. It reads `render.yaml`.
+2. Optional: set `APP_KEY` to lock the app.
+3. Open the `.onrender.com` URL on your phone and Add to Home Screen.
+
+`server.js` runs the same `src/worker.js` on Node 22 with SQLite. On Render's free plan the disk is wiped on every redeploy and restart, so export your leads as CSV from time to time. A paid persistent disk (set `DATA_DIR` to its mount path) keeps them. The free service also sleeps after 15 minutes idle, so the first load takes about a minute.
